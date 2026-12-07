@@ -93,10 +93,14 @@ summary{font-size:16px;color:var(--mute);cursor:pointer;min-height:44px;display:
 details p{margin:6px 0 0;font-size:18px}
 .hint{margin-top:16px;background:var(--soft);border-left:6px solid var(--acc);border-radius:10px;padding:12px 16px;font-size:18px}
 .hint[hidden]{display:none}
+.vcol video{width:100%;max-width:340px;max-height:78vh;border-radius:22px;background:#000;display:block;margin-inline:auto;box-shadow:0 14px 0 -6px var(--line)}
+.vt{font-size:19px;margin:12px 0 0}
+@media(max-width:600px){.vcol video{max-height:58vh;width:auto;max-width:100%}}
 .vplay{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:center;background:var(--soft);border-radius:18px;padding:16px;margin-bottom:26px}
 .vplay video{width:100%;max-height:72vh;border-radius:12px;background:#000;display:block}
 .vplay p{margin:0;font-size:19px}
 @media(max-width:600px){.vplay{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.top{padding:8px 12px;gap:10px;flex-wrap:nowrap}.top h2{font-size:18px;line-height:1.15}.tag{display:none}.home{min-height:44px;padding:8px 12px;font-size:16px;flex:none}.tabs{display:grid;grid-template-columns:1fr 1fr}.tab{padding:8px 10px;font-size:17px}.big{font-size:18px;padding:10px 16px}.band{padding-top:20px}}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .tab{min-height:52px;border-radius:999px;padding:10px 22px;border:2px solid var(--tea);background:var(--scr);color:var(--ink);font-weight:700}
 .tab.on{background:var(--tea);color:#fff}
@@ -157,7 +161,7 @@ shield:'<svg viewBox="0 0 72 72"><rect width="72" height="72" rx="18" fill="var(
 };
 const TC={t:'in',x:'T.C. Kimlik No',v:'12345678901'},PW={t:'in',x:'Şifre',v:'••••••••'};
 const M=[
-{id:'giris',video:1,ad:"e-Devlet'e giriş",tur:'Video ve deneme ekranı',ic:'key',done:'e-Devlet’e girdiniz',doneImg:'ana-sayfa',vid:'e-Devlet’e giriş videosu (yaklaşık 3 dakika) buraya eklenecek. Aşağıdaki adımlar videonun ekran ve ses senaryosudur.',a:[
+{id:'giris',video:1,vt:"e-Devlet uygulamasına nasıl gireceğiniz",ad:"e-Devlet'e giriş",tur:'Video ve deneme ekranı',ic:'key',done:'e-Devlet’e girdiniz',doneImg:'ana-sayfa',vid:'e-Devlet’e giriş videosu (yaklaşık 3 dakika) buraya eklenecek. Aşağıdaki adımlar videonun ekran ve ses senaryosudur.',a:[
 {b:'Arama kutusuna dokunun',img:'magaza-ara',box:[45,75,535,90],n:"Telefonunuzda Play Store'u açın. En üstteki arama kutusuna dokunun."},
 {b:'e-Devlet yazıp arayın',img:'magaza-yaz',box:[612,1420,100,78],n:'Klavyeden e-Devlet yazın. Sonra klavyenin sağ altındaki mavi büyüteç tuşuna basın.'},
 {b:'Doğru uygulamayı yükleyin',img:'magaza-sonuc',H:1414,box:[525,216,152,76],n:"Listede adı e-Devlet ile başlayan birkaç uygulama çıkar. Sizin yükleyeceğiniz uygulamanın adı e-Devlet Kapısı. Altında T.C. Cumhurbaşkanlığı yazar ve yanında Resmi kurum işareti bulunur. Aşağıdaki Belge Doğrulama gibi uygulamalar başka işler içindir. e-Devlet Kapısı'nın yanındaki Yükle düğmesine dokunun."},
@@ -165,7 +169,7 @@ const M=[
 {b:'Şifrenizi yazın',img:'giris-tc',box:[78,517,564,94],n:"Şimdi alttaki e-Devlet Şifresi kutusuna dokunun ve şifrenizi yazın. Şifrenizi bilmiyorsanız Şifremi Unuttum yazısına dokunabilir ya da kimliğinizle PTT'ye gidip yeni şifre alabilirsiniz."},
 {b:'Giriş Yap düğmesine dokunun',img:'giris-dolu',box:[78,738,564,98],n:'Şifreniz noktalarla görünür, bu normaldir. Böylece yanınızdakiler şifrenizi göremez. Mavi Giriş Yap düğmesine dokunun.'},
 {b:'Gelen kodu yazın',img:'sms-kod',box:[68,733,584,94],n:"Telefonunuza kısa mesajla bir doğrulama kodu gelir. Kodu bu kutuya yazın ve Giriş Yap'a dokunun. Kodu yazmak için yaklaşık üç dakikanız var, kalan süreyi üstteki dairede görebilirsiniz. Süre dolarsa telaşlanmayın, geri dönüp yeniden giriş yapabilirsiniz."}]},
-{id:'sorgulama',video:1,ad:'Belge alma ve sorgulama',tur:'Video ve deneme ekranı',ic:'find',done:'Belgeniz kaydedildi',doneImg:'belge',vid:'Belge alma işleminin ekran kaydı buraya eklenecek. Aşağıdaki adımlar kaydın ekran ve ses senaryosudur.',a:[
+{id:'sorgulama',video:1,vt:"e-Devlet'ten belgenizi nasıl alacağınız",ad:'Belge alma ve sorgulama',tur:'Video ve deneme ekranı',ic:'find',done:'Belgeniz kaydedildi',doneImg:'belge',vid:'Belge alma işleminin ekran kaydı buraya eklenecek. Aşağıdaki adımlar kaydın ekran ve ses senaryosudur.',a:[
 {b:'Arama bölümünü açın',img:'arama',box:[24,198,672,128],n:'Ekranın altındaki Arama düğmesine dokunun. Açılan sayfada Hizmet Ara kutusuna dokunun ve ikametgah yazın.'},
 {b:'Doğru hizmeti seçin',img:'arama-sonuc',box:[24,368,672,272],n:'Listenin en üstündeki Yerleşim Yeri ve Diğer Adres Belgesi Sorgulama satırına dokunun. Adının altında Nüfus ve Vatandaşlık İşleri yazar.'},
 {b:'Kendisi seçeneğini işaretleyin',img:'kimin-icin',box:[40,828,260,78],n:"Belge sizin için olduğundan Kendisi'ni işaretleyin ve Devam Et'e dokunun. Eşiniz için almak isterseniz Eş / Çocuk seçeneğini seçebilirsiniz. Yanlış bir yere basarsanız sol üstteki oka dokunarak geri dönebilirsiniz."},
@@ -173,7 +177,7 @@ const M=[
 {b:'Belgeyi açın',img:'pdf-ac',box:[60,891,367,91],n:"Belgeniz hazırlandı. Telefonunuz belgeyi bu sayfada gösteremezse PDF Dosyasını Aç düğmesine dokunun."},
 {b:'Barkodu tanıyın',img:'belge',box:[350,298,266,78],n:'Belgeniz açıldı. Sağ üstteki çizgili kısım barkod, sağ alttaki kare de karekod. Belgeyi verdiğiniz kurum, belgenin gerçek olduğunu bunlarla kontrol eder.'},
 {b:'Belgeyi kaydedin',img:'belge-menu',box:[228,288,210,66],n:"Sağ üstteki üç noktaya dokunun. Açılan listeden İndir'i seçin, belge telefonunuzun İndirilenler klasörüne kaydedilir. Belgeyi birine göndermek isterseniz Dosyayı gönder'i seçebilirsiniz."}]},
-{id:'mhrs-giris',video:1,ad:"MHRS'ye giriş",tur:'Video ve deneme ekranı',ic:'key',sim:1,done:'MHRS’ye girdiniz',doneImg:'neyimvar',a:[
+{id:'mhrs-giris',video:1,vt:"MHRS uygulamasına nasıl gireceğiniz",ad:"MHRS'ye giriş",tur:'Video ve deneme ekranı',ic:'key',sim:1,done:'MHRS’ye girdiniz',doneImg:'neyimvar',a:[
 {b:'MHRS diye arayın',img:'mhrs-yaz',box:[612,1420,100,78],n:"e-Devlet'i yüklediğiniz gibi Play Store'u açın. Arama kutusuna MHRS yazın ve klavyedeki mavi büyüteç tuşuna basın."},
 {b:'MHRS uygulamasını yükleyin',img:'mhrs-magaza',box:[525,216,152,76],n:"En üstte adı MHRS olan, altında T.C. Sağlık Bakanlığı yazan ve Resmi kurum işareti bulunan uygulamayı görürsünüz. Yanındaki Yükle düğmesine dokunun. Aşağıdaki Sponsorlu yazan uygulamalar reklamdır, onları yüklemeyin."},
 {b:'e-Devlet ile girişi seçin',img:'mhrs-acilis',box:[28,636,664,146],n:'Uygulamayı açınca iki giriş seçeneği görürsünüz. Kırmızı türkiye.gov.tr düğmesine dokunun. Böylece e-Devlet şifrenizle girersiniz.'},
@@ -181,7 +185,7 @@ const M=[
 {b:'Şifrenizi yazıp girin',img:'mhrs-sifre',box:[78,478,564,82],n:"e-Devlet Şifresi kutusuna şifrenizi yazın. Sonra telefonun alttaki geri tuşuyla klavyeyi kapatın ve aşağıda görünen mavi Giriş Yap düğmesine dokunun."},
 {b:'Bildirimi bekleyin',img:'mhrs-bekle',box:[78,1280,565,160],n:"Telefonunuzda mobil onay açıksa bu ekran çıkar ve kalan süreyi gösterir. Telefonunuzun üstüne e-Devlet'ten bir bildirim gelir, o bildirime dokunun. Bildirim gelmezse e-Devlet Kapısı uygulamasını açıp Mobil Onay bölümüne girebilirsiniz."},
 {b:'Onayla düğmesine dokunun',img:'mobil-onay2',box:[408,1033,243,84],n:"Bildirime dokununca bu ekran açılır. İşlem türünde e-Devlet Kapısına Giriş yazdığını görün ve mavi Onayla düğmesine dokunun. Sonra MHRS'ye geri döndüğünüzde ana sayfa açılır."}]},
-{id:'randevu',video:1,ad:"MHRS'den randevu alma",tur:'Video ve deneme ekranı',ic:'cal',sim:1,done:'Randevunuz alındı',a:[
+{id:'randevu',video:1,vt:"MHRS'den nasıl randevu alacağınız",ad:"MHRS'den randevu alma",tur:'Video ve deneme ekranı',ic:'cal',sim:1,done:'Randevunuz alındı',a:[
 {b:'Randevu sistemini seçin',img:'neyimvar',box:[18,437,684,110],n:"MHRS'ye girdiğinizde önce bu ekran çıkar. Size şikayetlerinizi yazıp hangi bölüme gideceğinizi öğrenmek isteyip istemediğiniz sorulur. Hangi bölüme gideceğinizi biliyorsanız alttaki yeşil Merkezi Hekim Randevu Sistemi düğmesine dokunun. Böylece ana sayfaya geçersiniz."},
 {b:'Hastane randevusunu seçin',img:'mhrs-ana',box:[20,585,680,112],n:'Ana sayfa açıldı. Hastane Randevusu Al düğmesine dokunun. Aile hekiminizden randevu almak isterseniz üstteki Aile Hekimi Randevusu Al düğmesini kullanabilirsiniz.'},
 {b:'Konuma Göre seçeneğine dokunun',img:'randevu-tur',box:[28,347,662,124],n:'Size en yakın hastaneleri görmek için Konuma Göre seçeneğine dokunun. Gideceğiniz bölümü biliyorsanız Kliniğe Göre seçeneğini de kullanabilirsiniz.'},
@@ -190,7 +194,7 @@ const M=[
 {b:'Hekimi seçin',img:'hekim',box:[10,380,700,505],n:'Bu bölümdeki doktorlar listelenir. Her birinin altında en yakın boş tarih yazar. Belli bir doktora gitmek istemiyorsanız en erken tarihi olan doktoru seçebilirsiniz. Doktorun kartına dokunun.'},
 {b:'Gün ve saati seçin',img:'saat',box:[67,832,586,76],n:'Önce size uyan güne, sonra saate dokunun. Açılan pencerede soluk görünen saatler doludur. Bu alıştırmada 13.30’u seçin.'},
 {b:'Randevuyu onaylayın',img:'onay',box:[28,1065,664,88],n:"Tarih, saat, hastane, bölüm ve doktor bilgilerini kontrol edin. Hepsi doğruysa kırmızı Randevuyu Onayla düğmesine dokunun. Randevunuz alındığında telefonunuza mesaj gelir."}]},
-{id:'iptal',video:1,ad:'Randevuyu görme ve iptal',tur:'Video ve deneme ekranı',ic:'calx',done:'Randevunuz iptal edildi',doneImg:'iptal-sonra',a:[
+{id:'iptal',video:1,vt:"Randevunuzu nasıl görüp iptal edeceğiniz",ad:'Randevuyu görme ve iptal',tur:'Video ve deneme ekranı',ic:'calx',done:'Randevunuz iptal edildi',doneImg:'iptal-sonra',a:[
 {b:'Randevunuzu bulun',img:'iptal-ana',box:[18,812,570,465],n:'MHRS ana sayfasında aşağıya doğru bakın. Yaklaşan Randevularım bölümünde aldığınız randevu görünür. Ayrıntıları görmek için randevu kartına dokunun.'},
 {b:'Bilgileri okuyun',img:'iptal-detay',box:[40,825,640,555],n:'Burada randevunuzun saati, günü, hastanesi, bölümü, doktoru ve poliklinik numarası yazar. En altta hastanenin adresi ve telefonu da var. Üstteki Alarm Kur düğmesiyle randevunuzu unutmamak için hatırlatıcı kurabilirsiniz.'},
 {b:'İptal Et düğmesine dokunun',img:'iptal-dugme',box:[256,1372,208,86],n:'Randevunuza gidemeyecekseniz aşağı kaydırıp İptal Et düğmesine dokunun. Randevusuna gitmeyen kişi aynı bölümden on beş gün boyunca yeni randevu alamıyor. İptal ederseniz o saati başka biri de alabilir.'},
@@ -229,16 +233,20 @@ const hush=()=>{try{speechSynthesis.cancel()}catch(e){}};
 const listen=(t)=>`<button class="big listen" id="say">${spk}Dinle</button><details id="nar"><summary>Seslendirme metni</summary><p>${t}</p></details>`;
 const prog=(n,i)=>`<div class="prog">${Array.from({length:n},(_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>`;
 function home(){hush();$('#mod').hidden=true;$('#home').hidden=false;window.scrollTo(0,0)}
-function open(m){cur=m;st=0;rev=false;score=0;ans=null;sim=!!m.sim&&!m.video;$('#home').hidden=true;$('#mod').hidden=false;$('#mt').textContent=m.ad;$('#mtag').textContent=m.tur;draw();window.scrollTo(0,0)}
+function open(m){cur=m;st=m.video?-1:0;rev=false;score=0;ans=null;sim=!!m.sim&&!m.video;$('#home').hidden=true;$('#mod').hidden=false;$('#mt').textContent=m.ad;$('#mtag').textContent=m.tur;draw();window.scrollTo(0,0)}
 function draw(){hush();const m=cur;if(m.mode==='quiz')return quiz();
-const N=m.a.length;if(st>=N)return finish();const s=m.a[st];
+const N=m.a.length;if(st>=N)return finish();if(st<0&&!sim)return vintro();if(st<0)st=0;const s=m.a[st];
 const tabs=`<div class="tabs"><button class="tab${sim?'':' on'}" id="tw">Adım adım izle</button><button class="tab${sim?' on':''}" id="ts">Kendin dene</button></div>`;
-const vid=!sim&&st===0?(m.video?vplay(m):m.vid?vbox(m.vid):''):'';
-$('#body').innerHTML=tabs+vid+`<div class="stage">${s.img?`<div class="phone"><div class="scr img ${sim?'sim':''}">${shot(s)}</div></div>`:phone(s.s.map((e,i)=>E(e,i,s.h)).join(''),sim?'sim':'')}<div class="side">${prog(N,st)}<p class="n">Adım ${st+1} / ${N}</p><h3>${s.b}</h3>${sim?`<p class="hint" id="hint">Telefon ekranında doğru yere dokunun. Bulamazsanız İpucu'na basın. Bu bir deneme ekranıdır, gerçek hesabınıza girilmez.</p>`:''}<div class="acts">${listen(s.n)}</div><div class="acts"><button class="big" id="prev" ${st?'':'disabled'}>‹ Önceki</button>${sim?`<button class="big" id="tip">İpucu</button>`:`<button class="big pri" id="next">${st===N-1?'Bitir':'Sonraki ›'}</button>`}</div></div></div>`;
-$('#tw').onclick=()=>{sim=false;st=0;draw()};$('#ts').onclick=()=>{sim=true;st=0;draw()};
+const vid=!sim&&st===0&&!m.video&&m.vid?vbox(m.vid):'';
+$('#body').innerHTML=tabs+vid+`<div class="stage">${s.img?`<div class="phone"><div class="scr img ${sim?'sim':''}">${shot(s)}</div></div>`:phone(s.s.map((e,i)=>E(e,i,s.h)).join(''),sim?'sim':'')}<div class="side">${prog(N,st)}<p class="n">Adım ${st+1} / ${N}</p><h3>${s.b}</h3>${sim?`<p class="hint" id="hint">Telefon ekranında doğru yere dokunun. Bulamazsanız İpucu'na basın, önce size nereye bakacağınızı söyleriz. Bu bir deneme ekranıdır, gerçek hesabınıza girilmez.</p>`:''}<div class="acts">${listen(s.n)}</div><div class="acts"><button class="big" id="prev" ${st||(m.video&&!sim)?'':'disabled'}>${st===0&&m.video&&!sim?'‹ Videoya dön':'‹ Önceki'}</button>${sim?`<button class="big" id="tip">İpucu</button>`:`<button class="big pri" id="next">${st===N-1?'Bitir':'Sonraki ›'}</button>`}</div></div></div>`;
+$('#tw').onclick=()=>{sim=false;st=m.video?-1:0;draw()};$('#ts').onclick=()=>{sim=true;st=0;draw()};
 $('#say').onclick=()=>say(s.n);$('#prev').onclick=()=>{st--;rev=false;draw()};
-if(sim){$('#tip').onclick=reveal;document.querySelectorAll('.scr [data-i]').forEach(x=>x.onclick=()=>{if(+x.dataset.i===(s.img?0:s.h)){st++;rev=false;draw()}else{reveal();$('#hint').textContent='Burası değil. Turuncu çerçeveli yere dokunun.'}})}
+if(sim){let lv=0;const where=()=>{if(!s.img)return 'Ekrandaki düğmelere tek tek bakın.';const H=s.H||1600,[x,y,w,h]=s.box,cx=(x+w/2)/720,cy=(y+h/2)/H;const v=cy<.34?'üst':cy<.67?'orta':'alt',hz=cx<.34?'sol ':cx>.66?'sağ ':'';return `Aradığınız yer ekranın ${hz}${v} kısmında.`};
+const help=wrong=>{if(lv===0){lv=1;const m=(wrong?'Burası değil. ':'')+where()+' Bir kez daha bakın.';$('#hint').textContent=m;say(m)}else{reveal();const m=(wrong?'Burası değil. ':'')+'Turuncu çerçeveyle gösterilen yere dokunun.';$('#hint').textContent=m;say(m)}};
+$('#tip').onclick=()=>help(false);document.querySelectorAll('.scr [data-i]').forEach(x=>x.onclick=()=>{if(+x.dataset.i===(s.img?0:s.h)){st++;rev=false;draw()}else help(true)})}
 else $('#next').onclick=()=>{st++;draw()}}
+function vintro(){const m=cur;$('#body').innerHTML=`<div class="tabs"><button class="tab on" id="tw">Adım adım izle</button><button class="tab" id="ts">Kendin dene</button></div><div class="stage"><div class="vcol"><video controls playsinline preload="metadata" poster="${(typeof IMG!=='undefined'&&IMG['poster-'+m.id])||'shots/poster-'+m.id+'.jpg'}" src="${(typeof VID!=='undefined'&&VID[m.id])||'videos/'+m.id+'.mp4'}"></video></div><div class="side"><p class="n">Video</p><h3>Önce videoyu izleyin</h3><p class="vt">${m.vt} size bu videoda adım adım gösteriliyor.</p><p class="vt">Videoyu izlemek istemezseniz ya da uygulamada hangi adımda takıldığınızı bulmak isterseniz adımlara geçerek kendi hızınızda ilerleyebilirsiniz.</p><div class="acts"><button class="big pri" id="next">Adımlara geç ›</button></div></div></div>`;
+$('#tw').onclick=()=>{sim=false;st=-1;draw()};$('#ts').onclick=()=>{hush();sim=true;st=0;draw()};$('#next').onclick=()=>{st=0;draw()}}
 const vplay=m=>`<div class="vplay"><video controls playsinline preload="metadata" poster="${(typeof IMG!=='undefined'&&IMG['poster-'+m.id])||'shots/poster-'+m.id+'.jpg'}" src="${(typeof VID!=='undefined'&&VID[m.id])||'videos/'+m.id+'.mp4'}"></video><p>Önce bu kısa videoyu izleyin. Sonra aşağıdaki adımları kendi hızınızda tekrar edebilir, Kendin dene bölümünde de kendiniz deneyebilirsiniz.</p></div>`;
 const vbox=t=>`<div class="vid"><svg viewBox="0 0 52 52"><rect width="52" height="52" rx="12" fill="var(--soft)"/><path d="M21 16l16 10-16 10z" fill="var(--tea)"/></svg><span>${t}</span></div>`;
 function reveal(){rev=true;const h=document.querySelector('.scr .hl');if(h)h.classList.add('show')}

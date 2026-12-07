@@ -135,6 +135,10 @@ details p{margin:6px 0 0;font-size:18px}
 .shot .box{position:absolute;border-radius:12px}
 .hl{position:relative;outline:4px solid var(--acc);outline-offset:3px}
 .hl::after{content:"";position:absolute;right:-10px;top:50%;width:44px;height:30px;background:var(--acc);clip-path:polygon(0 50%,42% 0,42% 30%,100% 30%,100% 70%,42% 70%,42% 100%);transform:translate(100%,-50%);animation:nudge 1.2s ease-in-out infinite}
+@keyframes hlin{from{outline-color:transparent}}
+@keyframes fadein{from{opacity:0}}
+.watch .hl{animation:hlin .4s .9s both}
+.watch .hl::after{animation:fadein .4s .9s both,nudge 1.2s 1.3s ease-in-out infinite}
 @keyframes nudge{50%{transform:translate(calc(100% + 8px),-50%)}}
 .sim .hl:not(.show){outline:0}
 .sim .hl:not(.show)::after{display:none}
@@ -229,7 +233,9 @@ const phone=(inner,cls='')=>`<div class="phone"><div class="scr ${cls}"><div cla
 const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
 let cur=null,st=0,rev=false,score=0,ans=null,sim=false;
 const say=(t)=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';u.rate=.88;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){const d=$('#nar');if(d)d.open=true}};
-const hush=()=>{try{speechSynthesis.cancel()}catch(e){}};
+const AU=new Audio();window.__AU=AU;
+const hush=()=>{try{speechSynthesis.cancel()}catch(e){}try{AU.pause()}catch(e){}};
+const playA=(key,n)=>{try{speechSynthesis.cancel()}catch(e){}try{AU.pause();AU.src=(typeof AUD!=='undefined'&&AUD[key])||'audio/'+key+'.mp3';AU.currentTime=0;const p=AU.play();if(p)p.catch(()=>{})}catch(e){say(n)}};
 const listen=(t)=>`<button class="big listen" id="say">${spk}Dinle</button><details id="nar"><summary>Seslendirme metni</summary><p>${t}</p></details>`;
 const prog=(n,i)=>`<div class="prog">${Array.from({length:n},(_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>`;
 function home(){hush();$('#mod').hidden=true;$('#home').hidden=false;window.scrollTo(0,0)}
@@ -238,11 +244,11 @@ function draw(){hush();const m=cur;if(m.mode==='quiz')return quiz();
 const N=m.a.length;if(st>=N)return finish();if(st<0&&!sim)return vintro();if(st<0)st=0;const s=m.a[st];
 const tabs=`<div class="tabs"><button class="tab${sim?'':' on'}" id="tw">Adım adım izle</button><button class="tab${sim?' on':''}" id="ts">Kendin dene</button></div>`;
 const vid=!sim&&st===0&&!m.video&&m.vid?vbox(m.vid):'';
-$('#body').innerHTML=tabs+vid+`<div class="stage">${s.img?`<div class="phone"><div class="scr img ${sim?'sim':''}">${shot(s)}</div></div>`:phone(s.s.map((e,i)=>E(e,i,s.h)).join(''),sim?'sim':'')}<div class="side">${prog(N,st)}<p class="n">Adım ${st+1} / ${N}</p><h3>${s.b}</h3>${sim?`<p class="hint" id="hint">Telefon ekranında doğru yere dokunun. Bulamazsanız İpucu'na basın, önce size nereye bakacağınızı söyleriz. Bu bir deneme ekranıdır, gerçek hesabınıza girilmez.</p>`:''}<div class="acts">${listen(s.n)}</div><div class="acts"><button class="big" id="prev" ${st||(m.video&&!sim)?'':'disabled'}>${st===0&&m.video&&!sim?'‹ Videoya dön':'‹ Önceki'}</button>${sim?`<button class="big" id="tip">İpucu</button>`:`<button class="big pri" id="next">${st===N-1?'Bitir':'Sonraki ›'}</button>`}</div></div></div>`;
+$('#body').innerHTML=tabs+vid+`<div class="stage">${s.img?`<div class="phone"><div class="scr img ${sim?'sim':'watch'}">${shot(s)}</div></div>`:phone(s.s.map((e,i)=>E(e,i,s.h)).join(''),sim?'sim':'')}<div class="side">${prog(N,st)}<p class="n">Adım ${st+1} / ${N}</p><h3>${s.b}</h3>${sim?`<p class="hint" id="hint">Telefon ekranında doğru yere dokunun. Bulamazsanız İpucu'na basın, önce size nereye bakacağınızı söyleriz. Bu bir deneme ekranıdır, gerçek hesabınıza girilmez.</p>`:''}<div class="acts">${listen(s.n)}</div><div class="acts"><button class="big" id="prev" ${st||(m.video&&!sim)?'':'disabled'}>${st===0&&m.video&&!sim?'‹ Videoya dön':'‹ Önceki'}</button>${sim?`<button class="big" id="tip">İpucu</button>`:`<button class="big pri" id="next">${st===N-1?'Bitir':'Sonraki ›'}</button>`}</div></div></div>`;
 $('#tw').onclick=()=>{sim=false;st=m.video?-1:0;draw()};$('#ts').onclick=()=>{sim=true;st=0;draw()};
-$('#say').onclick=()=>say(s.n);$('#prev').onclick=()=>{st--;rev=false;draw()};
+const key=m.id+'-'+(st+1);$('#say').onclick=()=>m.video?playA(key,s.n):say(s.n);if(m.video)playA(key,s.n);$('#prev').onclick=()=>{st--;rev=false;draw()};
 if(sim){let lv=0;const where=()=>{if(!s.img)return 'Ekrandaki düğmelere tek tek bakın.';const H=s.H||1600,[x,y,w,h]=s.box,cx=(x+w/2)/720,cy=(y+h/2)/H;const v=cy<.34?'üst':cy<.67?'orta':'alt',hz=cx<.34?'sol ':cx>.66?'sağ ':'';return `Aradığınız yer ekranın ${hz}${v} kısmında.`};
-const help=wrong=>{if(lv===0){lv=1;const m=(wrong?'Burası değil. ':'')+where()+' Bir kez daha bakın.';$('#hint').textContent=m;say(m)}else{reveal();const m=(wrong?'Burası değil. ':'')+'Turuncu çerçeveyle gösterilen yere dokunun.';$('#hint').textContent=m;say(m)}};
+const help=wrong=>{if(lv===0){lv=1;const m=(wrong?'Burası değil. ':'')+where()+' Bir kez daha bakın.';$('#hint').textContent=m;hush();say(m)}else{reveal();const m=(wrong?'Burası değil. ':'')+'Turuncu çerçeveyle gösterilen yere dokunun.';$('#hint').textContent=m;hush();say(m)}};
 $('#tip').onclick=()=>help(false);document.querySelectorAll('.scr [data-i]').forEach(x=>x.onclick=()=>{if(+x.dataset.i===(s.img?0:s.h)){st++;rev=false;draw()}else help(true)})}
 else $('#next').onclick=()=>{st++;draw()}}
 function vintro(){const m=cur;$('#body').innerHTML=`<div class="tabs"><button class="tab on" id="tw">Adım adım izle</button><button class="tab" id="ts">Kendin dene</button></div><div class="stage"><div class="vcol"><video controls playsinline preload="metadata" poster="${(typeof IMG!=='undefined'&&IMG['poster-'+m.id])||'shots/poster-'+m.id+'.jpg'}" src="${(typeof VID!=='undefined'&&VID[m.id])||'videos/'+m.id+'.mp4'}"></video></div><div class="side"><p class="n">Video</p><h3>Önce videoyu izleyin</h3><p class="vt">${m.vt} size bu videoda adım adım gösteriliyor.</p><p class="vt">Videoyu izlemek istemezseniz ya da uygulamada hangi adımda takıldığınızı bulmak isterseniz adımlara geçerek kendi hızınızda ilerleyebilirsiniz.</p><div class="acts"><button class="big pri" id="next">Adımlara geç ›</button></div></div></div>`;

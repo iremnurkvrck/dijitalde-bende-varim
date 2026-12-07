@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dijitalde Ben de Varım</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm and patient; written for older adults and their families
+   IDEA a large-print guide booklet from Rize: tea-green cover, one big step per page
+   PICTURE a phone held up close, the button to touch framed and pointed at in orange
+   COLOUR warm white ground, tea green cover bands, signal orange only for frames and arrows
+   TYPE Atkinson Hyperlegible throughout, built for low vision
+   LAYOUT home: green cover band, five big module buttons, help band. module: phone left, step text and controls right; phone stacks title, phone, controls */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf5,#0f1813);--ink:light-dark(#13201a,#eef3ec);--mute:light-dark(#4a5a51,#a9b8ae);--tea:light-dark(#1d6a44,#2f8a5c);--teaD:light-dark(#134a2f,#0b2a1b);--soft:light-dark(#e5efe7,#1a2a21);--line:light-dark(#c9d6cc,#2d4136);--acc:#e8610f;--scr:light-dark(#ffffff,#17211b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:19px/1.55 "Atkinson Hyperlegible",Verdana,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--acc);outline-offset:3px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.cover{background:var(--tea);color:#fff}
+.cover h1{font-size:clamp(36px,6vw,58px)}
+.cover p{max-width:40ch;margin:12px 0 0;font-size:21px;color:#e9f4ec}
+.note{font-size:15px;color:var(--mute);margin:0}
+.cover .note{color:#cfe6d6;margin-top:14px}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;margin-top:-34px}
+.mod{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;text-align:left;background:var(--scr);color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:18px;min-height:112px;box-shadow:0 2px 0 var(--line)}
+.mod:hover{border-color:var(--tea)}
+.mod svg{width:72px;height:72px}
+.mod b{display:block;font-size:24px;line-height:1.15}
+.mod span{display:block;color:var(--mute);font-size:16px;margin-top:4px}
+.help{background:var(--soft);margin-top:40px}
+.help h2{font-size:28px}
+.help ul{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.help li{background:var(--scr);border-radius:14px;padding:16px;border:1px solid var(--line)}
+.help li b{display:block;font-size:20px}
+</style>
+<main id="home">
+  <header class="band cover" style="padding-bottom:64px">
+    <div class="wrap">
+      <h1>Dijitalde Ben de Varım</h1>
+      <p>e-Devlet ve MHRS'yi adım adım, kendi hızınızda öğrenin. Hangi konuyu öğrenmek istiyorsanız ona dokunun.</p>
+    </div>
+  </header>
+  <div class="band" style="padding-top:0;padding-bottom:0"><div class="wrap mods" id="mods"></div></div>
+  <section class="band help">
+    <div class="wrap">
+      <h2>Takıldığınızda kime sorabilirsiniz?</h2>
+      <ul>
+        <li><b>MHRS randevu hattı</b>Telefonla randevu almak için ALO 182'yi arayabilirsiniz.</li>
+        <li><b>e-Devlet destek</b>e-Devlet'in "e-Devlet'te Engel Yok" hizmetinden görüntülü görüşmeyle yardım alabilirsiniz.</li>
+        <li><b>Şifre için</b>Kimliğinizle en yakın PTT şubesine giderek yeni e-Devlet şifresi alabilirsiniz.</li>
+      </ul>
+      <p class="note" style="margin-top:18px">RTEÜ Bilgisayar ve Bilişim Bilimleri Fakültesi sosyal sorumluluk projesi.</p>
+    </div>
+  </section>
+</main>
+
+<style>
+#mod[hidden],#home[hidden]{display:none}
+.top{position:sticky;top:0;z-index:5;background:var(--tea);color:#fff;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.home{background:#fff;color:var(--teaD);border:0;border-radius:12px;padding:10px 18px;font-weight:700;min-height:52px}
+.top h2{font-size:clamp(22px,3vw,30px);flex:1}
+.tag{font-size:15px;background:var(--teaD);border-radius:999px;padding:4px 12px;color:#e9f4ec}
+.vid{border:3px dashed var(--line);border-radius:16px;padding:18px;display:flex;gap:14px;align-items:center;margin-bottom:22px;color:var(--mute);font-size:17px}
+.vid svg{flex:none;width:52px;height:52px}
+.stage{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:720px){.stage{grid-template-columns:minmax(0,1fr)}.phone{margin-inline:auto}}
+.prog{display:flex;gap:6px;margin-bottom:10px}
+.prog i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.prog i.on{background:var(--tea)}
+.side .n{font-size:17px;color:var(--mute);margin:0 0 4px}
+.side h3{font-size:clamp(28px,3.6vw,40px)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.big{min-height:60px;border-radius:14px;padding:12px 22px;font-weight:700;font-size:20px;border:2px solid var(--tea);background:var(--scr);color:var(--ink)}
+.big.pri{background:var(--tea);color:#fff}
+.big:disabled{opacity:.35;cursor:default}
+.listen{display:inline-flex;align-items:center;gap:10px;background:var(--acc);border-color:var(--acc);color:#fff}
+.listen svg{width:26px;height:26px}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
+summary{font-size:16px;color:var(--mute);cursor:pointer;min-height:44px;display:flex;align-items:center}
+details p{margin:6px 0 0;font-size:18px}
+.hint{margin-top:16px;background:var(--soft);border-left:6px solid var(--acc);border-radius:10px;padding:12px 16px;font-size:18px}
+.hint[hidden]{display:none}
+.vplay{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:center;background:var(--soft);border-radius:18px;padding:16px;margin-bottom:26px}
+.vplay video{width:100%;max-height:72vh;border-radius:12px;background:#000;display:block}
+.vplay p{margin:0;font-size:19px}
+@media(max-width:600px){.vplay{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tab{min-height:52px;border-radius:999px;padding:10px 22px;border:2px solid var(--tea);background:var(--scr);color:var(--ink);font-weight:700}
+.tab.on{background:var(--tea);color:#fff}
+</style>
+<main id="mod" hidden>
+  <div class="top"><button class="home" id="back">‹ Ana sayfa</button><h2 id="mt"></h2><span class="tag" id="mtag"></span></div>
+  <div class="band"><div class="wrap" id="body"></div></div>
+</main>
+
+<style>
+.phone{width:100%;max-width:320px;background:#1a1d1b;border-radius:38px;padding:14px 12px 22px;box-shadow:0 14px 0 -6px var(--line)}
+.scr{background:var(--scr);border-radius:26px;min-height:500px;padding:0 0 16px;position:relative;display:flex;flex-direction:column;gap:12px;font-size:17px}
+.sb{display:flex;justify-content:space-between;padding:10px 18px 0;font-size:13px;color:var(--mute)}
+.bar{background:var(--soft);padding:12px 16px;font-weight:700;display:flex;gap:10px;align-items:center}
+.bk{font-size:26px;line-height:.8}
+.scr>*:not(.sb):not(.bar){margin-inline:14px}
+.b{border:0;border-radius:12px;background:var(--tea);color:#fff;font-weight:700;padding:14px;min-height:52px}
+.b.g{background:transparent;color:var(--tea);border:2px solid var(--line)}
+.in{border:2px solid var(--line);border-radius:10px;padding:6px 12px}
+.in small,.it small{display:block;color:var(--mute);font-size:13px}
+.it{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--scr)}
+.tx{margin:0;color:var(--mute)}
+.sms{background:light-dark(#20262a,#e9eeea);color:light-dark(#fff,#111);border-radius:14px;padding:10px 12px;font-size:15px}
+.sms small{display:block;opacity:.7;font-size:13px}
+.doc{border:1px solid var(--line);border-radius:6px;padding:12px;background:#fff;color:#222;font-size:13px}
+.doc svg{display:block;width:100%;height:44px;margin-top:8px}
+.appt div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:4px 0;font-size:15px}
+.appt div b{text-align:right}
+.scr.img{min-height:0;padding:0;overflow:visible}
+.shot{position:relative;line-height:0}
+.shot img{width:100%;display:block;border-radius:26px}
+.shot .box{position:absolute;border-radius:12px}
+.hl{position:relative;outline:4px solid var(--acc);outline-offset:3px}
+.hl::after{content:"";position:absolute;right:-10px;top:50%;width:44px;height:30px;background:var(--acc);clip-path:polygon(0 50%,42% 0,42% 30%,100% 30%,100% 70%,42% 70%,42% 100%);transform:translate(100%,-50%);animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translate(calc(100% + 8px),-50%)}}
+.sim .hl:not(.show){outline:0}
+.sim .hl:not(.show)::after{display:none}
+.sim [data-i]{cursor:pointer}
+.done{text-align:center;padding:30px 16px}
+.done svg{width:90px;height:90px}
+.q{font-size:18px}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.fb{margin-top:16px;border-radius:12px;padding:14px 16px;font-size:18px}
+.fb.ok{background:light-dark(#dff2e4,#16382a)}
+.fb.no{background:light-dark(#fde6d6,#3a2212)}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.rules div{text-align:center;font-size:15px}
+.rules svg{width:56px;height:56px;display:block;margin:0 auto 6px}
+</style>
+<script>
+{
+const IC={
+key:'<svg viewBox="0 0 72 72"><rect width="72" height="72" rx="18" fill="var(--soft)"/><circle cx="27" cy="36" r="11" fill="none" stroke="var(--tea)" stroke-width="6"/><path d="M38 36h20m-6 0v8m-7-8v6" stroke="var(--tea)" stroke-width="6" stroke-linecap="round"/></svg>',
+find:'<svg viewBox="0 0 72 72"><rect width="72" height="72" rx="18" fill="var(--soft)"/><circle cx="31" cy="31" r="13" fill="none" stroke="var(--tea)" stroke-width="6"/><path d="M41 41l13 13" stroke="var(--tea)" stroke-width="7" stroke-linecap="round"/></svg>',
+cal:'<svg viewBox="0 0 72 72"><rect width="72" height="72" rx="18" fill="var(--soft)"/><rect x="16" y="19" width="40" height="36" rx="6" fill="none" stroke="var(--tea)" stroke-width="5"/><path d="M16 30h40M27 14v9M45 14v9M36 36v13M29.5 42.5h13" stroke="var(--tea)" stroke-width="5" stroke-linecap="round"/></svg>',
+calx:'<svg viewBox="0 0 72 72"><rect width="72" height="72" rx="18" fill="var(--soft)"/><rect x="16" y="19" width="40" height="36" rx="6" fill="none" stroke="var(--tea)" stroke-width="5"/><path d="M16 30h40M27 14v9M45 14v9M31 37l10 10M41 37l-10 10" stroke="var(--tea)" stroke-width="5" stroke-linecap="round"/></svg>',
+shield:'<svg viewBox="0 0 72 72"><rect width="72" height="72" rx="18" fill="var(--soft)"/><path d="M36 13l19 7v13c0 12-8 21-19 26-11-5-19-14-19-26V20z" fill="none" stroke="var(--tea)" stroke-width="5" stroke-linejoin="round"/><path d="M28 36l6 6 11-12" fill="none" stroke="var(--acc)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+const TC={t:'in',x:'T.C. Kimlik No',v:'12345678901'},PW={t:'in',x:'Şifre',v:'••••••••'};
+const M=[
+{id:'giris',video:1,ad:"e-Devlet'e giriş",tur:'Video ve deneme ekranı',ic:'key',done:'e-Devlet’e girdiniz',doneImg:'ana-sayfa',vid:'e-Devlet’e giriş videosu (yaklaşık 3 dakika) buraya eklenecek. Aşağıdaki adımlar videonun ekran ve ses senaryosudur.',a:[
+{b:'Arama kutusuna dokunun',img:'magaza-ara',box:[45,75,535,90],n:"Telefonunuzda Play Store'u açın. En üstteki arama kutusuna dokunun."},
+{b:'e-Devlet yazıp arayın',img:'magaza-yaz',box:[612,1420,100,78],n:'Klavyeden e-Devlet yazın. Sonra klavyenin sağ altındaki mavi büyüteç tuşuna basın.'},
+{b:'Doğru uygulamayı yükleyin',img:'magaza-sonuc',H:1414,box:[525,216,152,76],n:"Listede adı e-Devlet ile başlayan birkaç uygulama çıkar. Sizin yükleyeceğiniz uygulamanın adı e-Devlet Kapısı. Altında T.C. Cumhurbaşkanlığı yazar ve yanında Resmi kurum işareti bulunur. Aşağıdaki Belge Doğrulama gibi uygulamalar başka işler içindir. e-Devlet Kapısı'nın yanındaki Yükle düğmesine dokunun."},
+{b:'Kimlik numaranızı yazın',img:'giris-bos',box:[78,386,564,94],n:'Uygulamayı açtığınızda doğrudan giriş ekranı gelir. Üstteki kutuya dokunun ve on bir haneli kimlik numaranızı yazın.'},
+{b:'Şifrenizi yazın',img:'giris-tc',box:[78,517,564,94],n:"Şimdi alttaki e-Devlet Şifresi kutusuna dokunun ve şifrenizi yazın. Şifrenizi bilmiyorsanız Şifremi Unuttum yazısına dokunabilir ya da kimliğinizle PTT'ye gidip yeni şifre alabilirsiniz."},
+{b:'Giriş Yap düğmesine dokunun',img:'giris-dolu',box:[78,738,564,98],n:'Şifreniz noktalarla görünür, bu normaldir. Böylece yanınızdakiler şifrenizi göremez. Mavi Giriş Yap düğmesine dokunun.'},
+{b:'Gelen kodu yazın',img:'sms-kod',box:[68,733,584,94],n:"Telefonunuza kısa mesajla bir doğrulama kodu gelir. Kodu bu kutuya yazın ve Giriş Yap'a dokunun. Kodu yazmak için yaklaşık üç dakikanız var, kalan süreyi üstteki dairede görebilirsiniz. Süre dolarsa telaşlanmayın, geri dönüp yeniden giriş yapabilirsiniz."}]},
+{id:'sorgulama',video:1,ad:'Belge alma ve sorgulama',tur:'Video ve deneme ekranı',ic:'find',done:'Belgeniz kaydedildi',doneImg:'belge',vid:'Belge alma işleminin ekran kaydı buraya eklenecek. Aşağıdaki adımlar kaydın ekran ve ses senaryosudur.',a:[
+{b:'Arama bölümünü açın',img:'arama',box:[24,198,672,128],n:'Ekranın altındaki Arama düğmesine dokunun. Açılan sayfada Hizmet Ara kutusuna dokunun ve ikametgah yazın.'},
+{b:'Doğru hizmeti seçin',img:'arama-sonuc',box:[24,368,672,272],n:'Listenin en üstündeki Yerleşim Yeri ve Diğer Adres Belgesi Sorgulama satırına dokunun. Adının altında Nüfus ve Vatandaşlık İşleri yazar.'},
+{b:'Kendisi seçeneğini işaretleyin',img:'kimin-icin',box:[40,828,260,78],n:"Belge sizin için olduğundan Kendisi'ni işaretleyin ve Devam Et'e dokunun. Eşiniz için almak isterseniz Eş / Çocuk seçeneğini seçebilirsiniz. Yanlış bir yere basarsanız sol üstteki oka dokunarak geri dönebilirsiniz."},
+{b:'Sorgula düğmesine dokunun',img:'sorgula',box:[491,1384,211,90],n:"Ekranda kimlik bilgileriniz görünür. En altta belgenin neden verileceği sorulur. Kendiniz için alıyorsanız Kişi Talebi kalabilir. Sorgula düğmesine dokunun."},
+{b:'Belgeyi açın',img:'pdf-ac',box:[60,891,367,91],n:"Belgeniz hazırlandı. Telefonunuz belgeyi bu sayfada gösteremezse PDF Dosyasını Aç düğmesine dokunun."},
+{b:'Barkodu tanıyın',img:'belge',box:[350,298,266,78],n:'Belgeniz açıldı. Sağ üstteki çizgili kısım barkod, sağ alttaki kare de karekod. Belgeyi verdiğiniz kurum, belgenin gerçek olduğunu bunlarla kontrol eder.'},
+{b:'Belgeyi kaydedin',img:'belge-menu',box:[228,288,210,66],n:"Sağ üstteki üç noktaya dokunun. Açılan listeden İndir'i seçin, belge telefonunuzun İndirilenler klasörüne kaydedilir. Belgeyi birine göndermek isterseniz Dosyayı gönder'i seçebilirsiniz."}]},
+{id:'mhrs-giris',video:1,ad:"MHRS'ye giriş",tur:'Video ve deneme ekranı',ic:'key',sim:1,done:'MHRS’ye girdiniz',doneImg:'neyimvar',a:[
+{b:'MHRS diye arayın',img:'mhrs-yaz',box:[612,1420,100,78],n:"e-Devlet'i yüklediğiniz gibi Play Store'u açın. Arama kutusuna MHRS yazın ve klavyedeki mavi büyüteç tuşuna basın."},
+{b:'MHRS uygulamasını yükleyin',img:'mhrs-magaza',box:[525,216,152,76],n:"En üstte adı MHRS olan, altında T.C. Sağlık Bakanlığı yazan ve Resmi kurum işareti bulunan uygulamayı görürsünüz. Yanındaki Yükle düğmesine dokunun. Aşağıdaki Sponsorlu yazan uygulamalar reklamdır, onları yüklemeyin."},
+{b:'e-Devlet ile girişi seçin',img:'mhrs-acilis',box:[28,636,664,146],n:'Uygulamayı açınca iki giriş seçeneği görürsünüz. Kırmızı türkiye.gov.tr düğmesine dokunun. Böylece e-Devlet şifrenizle girersiniz.'},
+{b:'Kimlik numaranızı yazın',img:'mhrs-tc',box:[78,296,564,82],n:'T.C. Kimlik No kutusuna dokunun ve kimlik numaranızı yazın. Rakam klavyesi kendiliğinden açılır.'},
+{b:'Şifrenizi yazıp girin',img:'mhrs-sifre',box:[78,478,564,82],n:"e-Devlet Şifresi kutusuna şifrenizi yazın. Sonra telefonun alttaki geri tuşuyla klavyeyi kapatın ve aşağıda görünen mavi Giriş Yap düğmesine dokunun."},
+{b:'Bildirimi bekleyin',img:'mhrs-bekle',box:[78,1280,565,160],n:"Telefonunuzda mobil onay açıksa bu ekran çıkar ve kalan süreyi gösterir. Telefonunuzun üstüne e-Devlet'ten bir bildirim gelir, o bildirime dokunun. Bildirim gelmezse e-Devlet Kapısı uygulamasını açıp Mobil Onay bölümüne girebilirsiniz."},
+{b:'Onayla düğmesine dokunun',img:'mobil-onay2',box:[408,1033,243,84],n:"Bildirime dokununca bu ekran açılır. İşlem türünde e-Devlet Kapısına Giriş yazdığını görün ve mavi Onayla düğmesine dokunun. Sonra MHRS'ye geri döndüğünüzde ana sayfa açılır."}]},
+{id:'randevu',video:1,ad:"MHRS'den randevu alma",tur:'Video ve deneme ekranı',ic:'cal',sim:1,done:'Randevunuz alındı',a:[
+{b:'Randevu sistemini seçin',img:'neyimvar',box:[18,437,684,110],n:"MHRS'ye girdiğinizde önce bu ekran çıkar. Size şikayetlerinizi yazıp hangi bölüme gideceğinizi öğrenmek isteyip istemediğiniz sorulur. Hangi bölüme gideceğinizi biliyorsanız alttaki yeşil Merkezi Hekim Randevu Sistemi düğmesine dokunun. Böylece ana sayfaya geçersiniz."},
+{b:'Hastane randevusunu seçin',img:'mhrs-ana',box:[20,585,680,112],n:'Ana sayfa açıldı. Hastane Randevusu Al düğmesine dokunun. Aile hekiminizden randevu almak isterseniz üstteki Aile Hekimi Randevusu Al düğmesini kullanabilirsiniz.'},
+{b:'Konuma Göre seçeneğine dokunun',img:'randevu-tur',box:[28,347,662,124],n:'Size en yakın hastaneleri görmek için Konuma Göre seçeneğine dokunun. Gideceğiniz bölümü biliyorsanız Kliniğe Göre seçeneğini de kullanabilirsiniz.'},
+{b:'Hastaneyi seçin',img:'hastane',box:[0,180,720,238],n:'Hastaneler size olan uzaklığa göre sıralanır. Her birinin altında en yakın boş randevu tarihi yazar. Size uygun hastaneye dokunun. Bu alıştırmada en üstteki Çayeli Devlet Hastanesi’ni seçin.'},
+{b:'Bölümü seçin',img:'bolum',box:[0,812,720,86],n:'Bölümler alfabetik sıradadır. Aşağı kaydırarak gideceğiniz bölümü bulun ya da sağ üstteki büyütece dokunup adını yazın. Bu alıştırmada İç Hastalıkları, yani Dahiliye bölümünü seçin.'},
+{b:'Hekimi seçin',img:'hekim',box:[10,380,700,505],n:'Bu bölümdeki doktorlar listelenir. Her birinin altında en yakın boş tarih yazar. Belli bir doktora gitmek istemiyorsanız en erken tarihi olan doktoru seçebilirsiniz. Doktorun kartına dokunun.'},
+{b:'Gün ve saati seçin',img:'saat',box:[67,832,586,76],n:'Önce size uyan güne, sonra saate dokunun. Açılan pencerede soluk görünen saatler doludur. Bu alıştırmada 13.30’u seçin.'},
+{b:'Randevuyu onaylayın',img:'onay',box:[28,1065,664,88],n:"Tarih, saat, hastane, bölüm ve doktor bilgilerini kontrol edin. Hepsi doğruysa kırmızı Randevuyu Onayla düğmesine dokunun. Randevunuz alındığında telefonunuza mesaj gelir."}]},
+{id:'iptal',video:1,ad:'Randevuyu görme ve iptal',tur:'Video ve deneme ekranı',ic:'calx',done:'Randevunuz iptal edildi',doneImg:'iptal-sonra',a:[
+{b:'Randevunuzu bulun',img:'iptal-ana',box:[18,812,570,465],n:'MHRS ana sayfasında aşağıya doğru bakın. Yaklaşan Randevularım bölümünde aldığınız randevu görünür. Ayrıntıları görmek için randevu kartına dokunun.'},
+{b:'Bilgileri okuyun',img:'iptal-detay',box:[40,825,640,555],n:'Burada randevunuzun saati, günü, hastanesi, bölümü, doktoru ve poliklinik numarası yazar. En altta hastanenin adresi ve telefonu da var. Üstteki Alarm Kur düğmesiyle randevunuzu unutmamak için hatırlatıcı kurabilirsiniz.'},
+{b:'İptal Et düğmesine dokunun',img:'iptal-dugme',box:[256,1372,208,86],n:'Randevunuza gidemeyecekseniz aşağı kaydırıp İptal Et düğmesine dokunun. Randevusuna gitmeyen kişi aynı bölümden on beş gün boyunca yeni randevu alamıyor. İptal ederseniz o saati başka biri de alabilir.'},
+{b:'Evet ile onaylayın',img:'iptal-emin',box:[536,872,98,64],n:"Uygulama randevuyu iptal etmek istediğinizden emin olup olmadığınızı sorar. İptal etmek istiyorsanız Evet'e dokunun. Vazgeçtiyseniz Hayır'a basın, randevunuz olduğu gibi kalır."},
+{b:'İptali kontrol edin',img:'iptal-sonra',box:[44,1200,270,48],n:'Randevu kartının altındaki yazı Aktif Randevu iken değişir. Bu, randevunuzun iptal edildiğini gösterir. İptal edildiğini bildiren bir mesaj da telefonunuza gelir.'}]},
+{id:'guvenlik',ad:'Şifre güvenliği ve sahte mesajlar',tur:'Video ve etkinlik',ic:'shield',mode:'quiz',vid:'Şifrenin kimseyle paylaşılmaması ve resmi kurumların mesajla şifre istemediği üzerine kısa video buraya eklenecek.',
+giris:'Önce şunu bilin: Devlet kurumları sizden telefonla ya da mesajla şifrenizi veya size gelen kodu istemez. e-Devlet’in gerçek adresi turkiye.gov.tr. Şimdi birkaç örneğe bakalım. Her birinde güvenilir mi, şüpheli mi, siz karar verin.',
+a:[
+{k:'sms',x:'e-Devlet: Hesabınız askıya alınacak. Hemen giriş yapın: edevlet-guvenlik-tr.com',c:0,f:'Bu mesaj şüpheli. Bağlantı gerçek adrese benziyor ama aynı değil. Böyle mesajlardaki bağlantılara dokunmayın.'},
+{k:'call',x:'Gelen arama: "Banka görevlisiyim. Telefonunuza bir kod gönderdik, bana okur musunuz?"',c:0,f:'Bu bir dolandırıcılık. Böyle bir aramada kodu söylemeyin ve telefonu kapatın.'},
+{k:'web',x:'Adres çubuğunda yazan: turkiye.gov.tr',c:1,f:'Doğru. Adres tam olarak turkiye.gov.tr. Bu gerçek e-Devlet adresi.'},
+{k:'app',x:'Mağazada bir uygulama: "e-Devlet Şifre Al Kolay". Yayıncı: Mobil Araçlar',c:0,f:'Resmi uygulamanın altında devlet kurumunun adı yazar. Adı benzese bile başka yayıncının uygulamasını indirmeyin.'},
+{k:'pair',x:['MHRS: 10.12.2026 09.30 Çayeli Devlet Hastanesi İç Hastalıkları randevunuz oluşturulmuştur.','MHRS: Randevunuz iptal olacak. Onaylamak için 50 TL ödeyin: mhrs-onay-tr.com'],c:0,f:'A güvenilir. Yalnızca bilgi veriyor, bağlantı ya da ödeme yok. B sahte: MHRS’den randevu almak ücretsizdir, mesajla ödeme istenmez.'},
+{k:'pair',x:['Değerli vatandaşımız, e-Devlet hesabınızda şüpheli giriş tespit edildi. Şifrenizi bu mesaja yanıt olarak yazın.','Randevunuzu hatırlatırız: 10.12.2026 09.30, Çayeli Devlet Hastanesi. Gelemeyecekseniz randevunuzu iptal ediniz.'],c:1,f:'B güvenilir. Hatırlatma yapıyor, sizden hiçbir bilgi istemiyor. A sahte: hiçbir kurum mesajla şifre istemez.'},
+{k:'sms',x:'Devletten size 3.000 TL destek çıktı. Almak için kimlik numaranızı ve e-Devlet şifrenizi yanıt olarak yazın.',c:0,f:'Hiçbir kurum mesajla şifre istemez. Bu mesajı yanıtlamayın, silin.'}],
+son:'Çocuklarınızdan ya da torunlarınızdan yardım istemekte hiçbir sakınca yok. Ama şifrenizi onlara vermek yerine yanınızda oturup size göstermelerini isteyin. Şüphelendiğiniz bir mesaj ya da arama olursa hiçbir şeye dokunmadan önce güvendiğiniz birine sorun. Sormak kimseyi rahatsız etmez.'}
+];
+const KL={pair:'İki mesajı karşılaştırın',sms:'Gelen mesaj',call:'Telefon araması',web:'İnternet tarayıcısı',app:'Uygulama mağazası'};
+const $=s=>document.querySelector(s);
+const bars='<svg viewBox="0 0 200 44" preserveAspectRatio="none">'+Array.from({length:46},(_,i)=>{const w=[1,2,3,1,2][i*7%5];return `<rect x="${i*4.3}" y="0" width="${w}" height="44" fill="#222"/>`}).join('')+'</svg>';
+const E=(e,i,h)=>{const c=i===h?' hl':'';const d=`data-i="${i}"`;switch(e.t){
+case 'bar':return `<div class="bar">${e.k?'<span class="bk">‹</span>':''}${e.x}</div>`;
+case 'btn':return `<button class="b${e.g?' g':''}${c}" ${d} tabindex="-1">${e.x}</button>`;
+case 'in':return `<div class="in${c}" ${d}><small>${e.x}</small>${e.v||'&nbsp;'}</div>`;
+case 'it':return `<div class="it${c}" ${d}><b>${e.x}</b>${e.y?`<small>${e.y}</small>`:''}</div>`;
+case 'tx':return `<p class="tx">${e.x}</p>`;
+case 'sms':return `<div class="sms${c}" ${d}><small>Mesajlar · şimdi</small>${e.x}</div>`;
+case 'doc':return `<div class="doc${c}" ${d}><b>YERLEŞİM YERİ BELGESİ</b><br>Ad Soyad: Ayşe Yılmaz<br>Adres: Merkez Mah. Çayeli / Rize${bars}</div>`;
+case 'appt':return `<div class="it appt${c}" ${d}><div><span>Tarih</span><b>10 Aralık Perşembe</b></div><div><span>Saat</span><b>09.30</b></div><div><span>Hastane</span><b>Çayeli Devlet Hst.</b></div><div><span>Bölüm</span><b>İç Hastalıkları</b></div></div>`;}};
+const shot=s=>{const H=s.H||1600,[x,y,w,h]=s.box;return `<div class="shot"><img src="shots/${s.img}.jpg" alt="" data-i="-1"><div class="box hl" data-i="0" style="left:${x/7.2}%;top:${y/H*100}%;width:${w/7.2}%;height:${h/H*100}%"></div></div>`};
+const phone=(inner,cls='')=>`<div class="phone"><div class="scr ${cls}"><div class="sb"><span>09.41</span><span>Alıştırma ekranı</span></div>${inner}</div></div>`;
+const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
+let cur=null,st=0,rev=false,score=0,ans=null,sim=false;
+const say=(t)=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';u.rate=.88;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){const d=$('#nar');if(d)d.open=true}};
+const hush=()=>{try{speechSynthesis.cancel()}catch(e){}};
+const listen=(t)=>`<button class="big listen" id="say">${spk}Dinle</button><details id="nar"><summary>Seslendirme metni</summary><p>${t}</p></details>`;
+const prog=(n,i)=>`<div class="prog">${Array.from({length:n},(_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>`;
+function home(){hush();$('#mod').hidden=true;$('#home').hidden=false;window.scrollTo(0,0)}
+function open(m){cur=m;st=0;rev=false;score=0;ans=null;sim=!!m.sim&&!m.video;$('#home').hidden=true;$('#mod').hidden=false;$('#mt').textContent=m.ad;$('#mtag').textContent=m.tur;draw();window.scrollTo(0,0)}
+function draw(){hush();const m=cur;if(m.mode==='quiz')return quiz();
+const N=m.a.length;if(st>=N)return finish();const s=m.a[st];
+const tabs=`<div class="tabs"><button class="tab${sim?'':' on'}" id="tw">Adım adım izle</button><button class="tab${sim?' on':''}" id="ts">Kendin dene</button></div>`;
+const vid=!sim&&st===0?(m.video?vplay(m):m.vid?vbox(m.vid):''):'';
+$('#body').innerHTML=tabs+vid+`<div class="stage">${s.img?`<div class="phone"><div class="scr img ${sim?'sim':''}">${shot(s)}</div></div>`:phone(s.s.map((e,i)=>E(e,i,s.h)).join(''),sim?'sim':'')}<div class="side">${prog(N,st)}<p class="n">Adım ${st+1} / ${N}</p><h3>${s.b}</h3>${sim?`<p class="hint" id="hint">Telefon ekranında doğru yere dokunun. Bulamazsanız İpucu'na basın. Bu bir deneme ekranıdır, gerçek hesabınıza girilmez.</p>`:''}<div class="acts">${listen(s.n)}</div><div class="acts"><button class="big" id="prev" ${st?'':'disabled'}>‹ Önceki</button>${sim?`<button class="big" id="tip">İpucu</button>`:`<button class="big pri" id="next">${st===N-1?'Bitir':'Sonraki ›'}</button>`}</div></div></div>`;
+$('#tw').onclick=()=>{sim=false;st=0;draw()};$('#ts').onclick=()=>{sim=true;st=0;draw()};
+$('#say').onclick=()=>say(s.n);$('#prev').onclick=()=>{st--;rev=false;draw()};
+if(sim){$('#tip').onclick=reveal;document.querySelectorAll('.scr [data-i]').forEach(x=>x.onclick=()=>{if(+x.dataset.i===(s.img?0:s.h)){st++;rev=false;draw()}else{reveal();$('#hint').textContent='Burası değil. Turuncu çerçeveli yere dokunun.'}})}
+else $('#next').onclick=()=>{st++;draw()}}
+const vplay=m=>`<div class="vplay"><video controls playsinline preload="metadata" poster="${(typeof IMG!=='undefined'&&IMG['poster-'+m.id])||'shots/poster-'+m.id+'.jpg'}" src="${(typeof VID!=='undefined'&&VID[m.id])||'videos/'+m.id+'.mp4'}"></video><p>Önce bu kısa videoyu izleyin. Sonra aşağıdaki adımları kendi hızınızda tekrar edebilir, Kendin dene bölümünde de kendiniz deneyebilirsiniz.</p></div>`;
+const vbox=t=>`<div class="vid"><svg viewBox="0 0 52 52"><rect width="52" height="52" rx="12" fill="var(--soft)"/><path d="M21 16l16 10-16 10z" fill="var(--tea)"/></svg><span>${t}</span></div>`;
+function reveal(){rev=true;const h=document.querySelector('.scr .hl');if(h)h.classList.add('show')}
+function finish(){const m=cur;$('#body').innerHTML=`<div class="stage">${m.doneImg?`<div class="phone"><div class="scr img"><div class="shot"><img src="shots/${m.doneImg}.jpg" alt=""></div></div></div>`:phone(`<div class="done">${IC.shield}<h3 style="margin-top:12px">${m.done||'Bitti'}</h3><p class="tx">Tüm adımları tamamladınız.</p></div>`)}<div class="side"><h3>Tebrikler, bu konuyu bitirdiniz.</h3><p>${sim?'Bu bir denemeydi, gerçek hesabınızda hiçbir işlem yapılmadı. İstediğiniz kadar tekrar deneyebilirsiniz.':'Şimdi aynı adımları Kendin dene bölümünde kendiniz yapabilirsiniz.'}</p><div class="acts">${sim?'':'<button class="big pri" id="try">Kendin dene</button>'}<button class="big" id="again">Baştan başla</button><button class="big${sim?' pri':''}" id="hm">Ana sayfaya dön</button></div></div></div>`;if(!sim)$('#try').onclick=()=>{sim=true;st=0;draw()};$('#again').onclick=()=>{st=0;draw()};$('#hm').onclick=()=>{location.hash='ana-sayfa'}}
+function quiz(){const m=cur,N=m.a.length;
+if(st===0&&ans===null&&!m._s){$('#body').innerHTML=`<div class="stage">${phone(`<div class="done">${IC.shield}</div><p class="tx" style="text-align:center">Gerçek mi, sahte mi?</p>`)}<div class="side">${m.vid?vbox(m.vid):''}<h3>Önce bilmeniz gereken</h3><div class="acts">${listen(m.giris)}</div><div class="acts"><button class="big pri" id="go">Örneklere başla ›</button></div></div></div>`;$('#say').onclick=()=>say(m.giris);$('#go').onclick=()=>{m._s=1;draw()};return}
+if(st>=N){$('#body').innerHTML=`<div class="stage">${phone(`<div class="done"><h3>${score} / ${N}</h3><p class="tx">doğru cevap</p></div><div class="rules"><div><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="var(--soft)"/><path d="M20 30l-4 4a6 6 0 0 0 8 8l4-4m4-8l4-4a6 6 0 0 0-8-8l-4 4M17 17l22 22" stroke="var(--acc)" stroke-width="4" stroke-linecap="round" fill="none"/></svg>Bağlantıya dokunma</div><div><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="var(--soft)"/><rect x="16" y="22" width="24" height="12" rx="4" fill="none" stroke="var(--acc)" stroke-width="4"/><path d="M15 15l26 26" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"/></svg>Kodu söyleme</div><div><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="var(--soft)"/><circle cx="22" cy="23" r="6" fill="var(--tea)"/><circle cx="36" cy="25" r="5" fill="var(--tea)"/><path d="M12 42c1-7 5-11 10-11s9 4 10 11M30 42c1-6 3-9 7-9s6 3 7 9" fill="var(--tea)"/></svg>Yakınına sor</div></div>`)}<div class="side"><h3>Son olarak</h3><div class="acts">${listen(m.son)}</div><div class="acts"><button class="big" id="again">Baştan başla</button><button class="big pri" id="hm">Ana sayfaya dön</button></div></div></div>`;$('#say').onclick=()=>say(m.son);$('#again').onclick=()=>{st=0;score=0;ans=null;m._s=0;draw()};$('#hm').onclick=()=>{location.hash='ana-sayfa'};return}
+const q=m.a[st];const fb=ans===null?'':`<div class="fb ${ans===q.c?'ok':'no'}"><b>${ans===q.c?'Doğru bildiniz.':'Bir daha bakalım.'}</b> ${q.f}</div>`;
+const pr=q.k==='pair';const scr=pr?`<div class="bar">Mesajlar</div>${q.x.map((x,j)=>`<div class="sms q"><small>Mesaj ${'AB'[j]}</small>${x}</div>`).join('')}`:q.k==='sms'?`<div class="bar">Mesajlar</div><div class="sms q"><small>Bilinmeyen numara</small>${q.x}</div>`:q.k==='call'?`<div class="bar">Telefon</div><div class="it q" style="text-align:center;padding:24px 12px"><b>0850 000 00 00</b><small>Gelen arama</small></div><p class="tx q">${q.x.replace('Gelen arama: ','')}</p>`:q.k==='web'?`<div class="bar">Tarayıcı</div><div class="in q"><small>Adres</small>turkiye.gov.tr</div><p class="tx">Giriş sayfası açıldı.</p>`:`<div class="bar">Play Store</div><div class="it q"><b>e-Devlet Şifre Al Kolay</b><small>Yayıncı: Mobil Araçlar</small></div>`;
+$('#body').innerHTML=`<div class="stage">${phone(scr)}<div class="side">${prog(N,st)}<p class="n">Örnek ${st+1} / ${N} · ${KL[q.k]}</p><h3>${pr?'Hangisi güvenilir?':'Bu güvenilir mi, şüpheli mi?'}</h3><div class="qa"><button class="big" id="q1" style="order:${pr?2:0}" ${ans!==null?'disabled':''}>${pr?'B güvenilir':'Güvenilir'}</button><button class="big" id="q0" ${ans!==null?'disabled':''}>${pr?'A güvenilir':'Şüpheli'}</button></div>${fb}<div class="acts">${ans!==null?`<button class="big listen" id="say">${spk}Dinle</button><button class="big pri" id="next">${st===N-1?'Bitir':'Sonraki örnek ›'}</button>`:''}</div></div></div>`;
+const pick=v=>{ans=v;if(v===q.c)score++;draw();say(q.f)};$('#q1').onclick=()=>pick(1);$('#q0').onclick=()=>pick(0);
+if(ans!==null){$('#say').onclick=()=>say(q.f);$('#next').onclick=()=>{st++;ans=null;draw()}}}
+$('#mods').innerHTML=M.map(m=>`<button class="mod" data-id="${m.id}">${IC[m.ic]}<span style="margin:0"><b>${m.ad}</b><span>${m.mode==='quiz'?m.a.length+' örnek':m.a.length+' adım'} · ${m.tur}</span></span></button>`).join('');
+document.querySelectorAll('.mod').forEach(b=>b.onclick=()=>{location.hash=b.dataset.id});
+$('#back').onclick=()=>{location.hash='ana-sayfa'};
+const route=()=>{const h=location.hash.slice(1);const m=M.find(x=>x.id===h);if(m){m._s=0;open(m)}else home()};
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
